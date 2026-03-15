@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password strength checker</title>
+</head>
+<style>
+body{
+    background-color: rgba(193, 255, 229, 0.844);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+.container{
+margin-top: 100px;
+width: 300px;
+display: flex;
+flex-direction: column;
+
+align-items: center;
+}
+#input{
+    width: 100%;
+    padding: 5px;
+    font-size: larger;
+    border-radius: 12px;
+    border-width: 1px;
+}
+button{
+    width: 100%;
+    padding: 4px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: large;
+    background-color: rgb(92, 160, 255);
+}
+
+</style>
+<body>
+    <div class="container">
+        <input type="text"  id="input" placeholder="Enter Password">
+        <p class="message">Result:</p>
+        <button class="btn">Submit</button>
+    </div>
+    <script>
+ 
+        const input = document.querySelector("#input")
+        const button = document.querySelector(".btn")
+        const message = document.querySelector(".message")
+
+button.addEventListener("click", () => {
+    let data =input.value
+   
+    if(!data) return message.innerText = "Please Enter password"
+
+    if(data.length < 6 ) return message.innerText = "Weak"
+    
+    if(/[A-Z]/.test(data) && /[0-9]/.test(data) && data.length > 8){
+        return message.innerText = "sStrong"
+    }
+    else{
+        return message.innerText = "Medium"
+    }
+   
+})
+    </script>
+</body>
+</html>
